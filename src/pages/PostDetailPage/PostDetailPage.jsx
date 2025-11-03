@@ -1,8 +1,9 @@
-// components/displayPost.jsx
+// PostDetailPage.jsx
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import Comment from '../../components/Comment';
 
-function DisplayPost() {
+function PostDetailPage() {
   const [displayPost, setDisplayPost] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -15,6 +16,7 @@ function DisplayPost() {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         const result = await response.json();
+        console.log(result.message);
         setDisplayPost(result.data);
       } catch (error) {
         setError(error);
@@ -24,28 +26,23 @@ function DisplayPost() {
     };
 
     fetchOnePost();
-  }, []);
+  }, [id]);
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
 
   return (
     <div>
-      <h1>Data from localhost:3000</h1>
       <div key={displayPost.id}>
         <h3>{displayPost.title}</h3>
         <p>Author: {displayPost.author.username}</p>
         <p>{displayPost.content}</p>
         {displayPost.comments.map((comment) => (
-          <div key={comment.id}>
-            <h4>{comment.content}</h4>
-            <p>{comment.owner.username}</p>
-            <hr />
-          </div>
+          <Comment key={comment.id} comment={comment} />
         ))}
       </div>
     </div>
   );
 }
 
-export default DisplayPost;
+export default PostDetailPage;

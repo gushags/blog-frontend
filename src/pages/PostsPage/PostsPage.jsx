@@ -15,7 +15,7 @@ function Posts() {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         const result = await response.json();
-        console.log(result);
+        console.log(result.data);
         setPosts(result.data);
       } catch (error) {
         setError(error);
@@ -32,7 +32,7 @@ function Posts() {
 
   return (
     <div>
-      <h1>Data from localhost:3000</h1>
+      <h1>The Big Blog</h1>
       <ul>
         {posts.map((post) => (
           <li key={post.id}>

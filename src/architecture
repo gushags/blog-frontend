@@ -1,0 +1,28 @@
+blog-client/
+├── package.json
+├── vite.config.js               # (if using Vite)
+├── public/
+│   └── favicon.ico
+└── src/
+    ├── index.jsx
+    ├── App.jsx
+    ├── api/
+    │   └── apiClient.js         # shared fetch helper
+    ├── components/
+    │   ├── PostCard/
+    │   │   ├── PostCard.jsx
+    │   │   └── PostCard.module.css
+    │   └── Comment/
+    │       ├── Comment.jsx
+    │       └── Comment.module.css
+    ├── pages/
+    │   ├── PostsPage/
+    │   │   ├── PostsPage.jsx
+    │   │   └── PostsPage.module.css
+    │   └── PostDetailPage/
+    │       ├── PostDetailPage.jsx
+    │       └── PostDetailPage.module.css
+    ├── styles/
+    │   └── globals.css          # reset + base styles
+    └── router/
+        └── AppRouter.jsx
