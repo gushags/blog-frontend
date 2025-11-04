@@ -1,32 +1,79 @@
 // PostDetailPage.jsx
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback, useContext } from 'react';
 import { useParams } from 'react-router-dom';
-import Comment from '../../components/Comment';
+import CommentList from '../../components/commentList/CommentList';
+import { AuthContext } from '../../context/AuthContext';
 
 function PostDetailPage() {
   const [displayPost, setDisplayPost] = useState(null);
+  const [comments, setComments] = useState([]);
+  const [reply, setReply] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [posting, setPosting] = useState(false);
   const { id } = useParams();
-  useEffect(() => {
-    const fetchOnePost = async () => {
-      try {
-        const response = await fetch(`http://localhost:3000/posts/${id}`);
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const result = await response.json();
-        console.log(result.message);
-        setDisplayPost(result.data);
-      } catch (error) {
-        setError(error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const { authToken } = useContext(AuthContext);
 
-    fetchOnePost();
+  const fetchOnePost = useCallback(async () => {
+    try {
+      const response = await fetch(`http://localhost:3000/posts/${id}`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const result = await response.json();
+      setDisplayPost(result.data);
+      setComments(result.data.comments);
+    } catch (error) {
+      setError(error);
+    } finally {
+      setLoading(false);
+    }
   }, [id]);
+
+  useEffect(() => {
+    fetchOnePost();
+  }, [id, fetchOnePost]);
+
+  const handleCommentAdded = () => {
+    fetchOnePost();
+  };
+
+  const handleSubmitComment = async () => {
+    setPosting(true);
+    setLoading(true);
+    setError(null);
+
+    try {
+      const firstCommentData = {
+        content: reply,
+        postId: id,
+        parentId: null,
+        published: true,
+      };
+
+      const response = await fetch(
+        `http://localhost:3000/posts/${id}/comments`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${authToken}`,
+          },
+          body: JSON.stringify(firstCommentData),
+        }
+      );
+
+      if (!response.ok) throw new Error(`HTTP error! ${response.status}`);
+
+      setReply('');
+      fetchOnePost(); // refresh the list
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPosting(false);
+      setLoading(false);
+    }
+  };
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
@@ -37,9 +84,34 @@ function PostDetailPage() {
         <h3>{displayPost.title}</h3>
         <p>Author: {displayPost.author.username}</p>
         <p>{displayPost.content}</p>
-        {displayPost.comments.map((comment) => (
-          <Comment key={comment.id} comment={comment} />
-        ))}
+        <div>
+          <h3>Comments</h3>
+          <CommentList
+            comments={comments}
+            level={0}
+            postId={displayPost.id}
+            onCommentAdded={handleCommentAdded}
+          />
+          {comments.length === 0 ? (
+            <>
+              <div style={{ marginTop: '2rem' }}>
+                <h3>Add a Comment</h3>
+                <textarea
+                  value={reply}
+                  onChange={(e) => setReply(e.target.value)}
+                  placeholder='Write your comment...'
+                  rows={3}
+                  style={{ width: '100%', marginBottom: '0.5rem' }}
+                />
+                <button onClick={handleSubmitComment} disabled={posting}>
+                  {posting ? 'Posting...' : 'Submit'}
+                </button>
+              </div>
+            </>
+          ) : (
+            ''
+          )}
+        </div>
       </div>
     </div>
   );
