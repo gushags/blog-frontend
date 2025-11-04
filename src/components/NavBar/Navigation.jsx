@@ -3,26 +3,25 @@
 import { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
+import AuthLogin from '../../AuthPage/AuthLogin/AuthLogin';
 
 function Navigation() {
-  const { authToken, logout } = useContext(AuthContext);
+  const { authToken, user, logout } = useContext(AuthContext);
+  console.log(user);
 
   return (
     <nav>
       <Link to='/'>
         <div>Logo</div>
       </Link>
-      {authToken ? (
+      {authToken && user ? (
         <>
-          <p>User is logged in.</p>{' '}
+          <p>Welcome, {user.firstname}</p>
           <p onClick={logout}>Click here to logout.</p>
         </>
       ) : (
         <>
-          <p>User is not logged in.</p>
-          <Link to='/auth/login'>
-            <p>Click here to login.</p>
-          </Link>
+          <AuthLogin />
         </>
       )}
     </nav>

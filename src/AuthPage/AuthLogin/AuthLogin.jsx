@@ -1,51 +1,66 @@
 // AuthLogin.jsx
 
-import { useEffect, useState, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 
 function AuthLogin() {
-  const { login } = useContext(AuthContext);
-  const [username, setUsername] = useState('Christy_Daniel');
-  const [password, setPassword] = useState('irish');
+  const { login, saveUser } = useContext(AuthContext);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const loginUser = async () => {
-      try {
-        const postData = { username: username, password: password };
-        const response = await fetch('http://localhost:3000/auth/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(postData),
-        });
+  const handleLogin = async (e) => {
+    e.preventDefault(); // prevent page reload
+    setLoading(true);
+    setError(null);
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
+    try {
+      const postData = { username, password };
+      const response = await fetch('http://localhost:3000/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(postData),
+      });
 
-        const result = await response.json();
-        console.log(result);
-        login(result.token);
-      } catch (error) {
-        setError(error);
-      } finally {
-        setLoading(false);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-    };
 
-    loginUser();
-  }, [username, password, login]);
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+      const result = await response.json();
+      login(result.token);
+      saveUser(result.user);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <>
-      <div>Logged in!</div>
-      <Link to='/'>Go To Blog Posts</Link>
-    </>
+    <form onSubmit={handleLogin}>
+      <h3>Please login</h3>
+
+      {error && <p style={{ color: 'red' }}>Error: {error.message}</p>}
+      {loading && <p>Loading...</p>}
+
+      <label htmlFor='username'>Username</label>
+      <input
+        name='username'
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+
+      <label htmlFor='password'>Password</label>
+      <input
+        type='password'
+        name='password'
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+
+      <button type='submit'>Login</button>
+    </form>
   );
 }
 
