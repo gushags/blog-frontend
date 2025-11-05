@@ -3,7 +3,7 @@
 import { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
-import AuthLogin from '../../AuthPage/AuthLogin/AuthLogin';
+import AuthLayout from '../../AuthPage/AuthLayout/AuthLayout';
 
 function Navigation() {
   const { authToken, user, logout } = useContext(AuthContext);
@@ -20,9 +20,7 @@ function Navigation() {
           <p onClick={logout}>Click here to logout.</p>
         </>
       ) : (
-        <>
-          <AuthLogin />
-        </>
+        <AuthLayout authToken={authToken} user={user} />
       )}
     </nav>
   );
