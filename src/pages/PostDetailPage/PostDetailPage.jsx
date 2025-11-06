@@ -80,39 +80,41 @@ function PostDetailPage() {
 
   return (
     <div>
-      <div key={displayPost.id}>
-        <h3>{displayPost.title}</h3>
-        <p>Author: {displayPost.author.username}</p>
-        <p>{displayPost.content}</p>
-        <div>
-          <h3>Comments</h3>
-          <CommentList
-            comments={comments}
-            level={0}
-            postId={displayPost.id}
-            onCommentAdded={handleCommentAdded}
-          />
-          {comments.length === 0 ? (
-            <>
-              <div style={{ marginTop: '2rem' }}>
-                <h3>Add a Comment</h3>
-                <textarea
-                  value={reply}
-                  onChange={(e) => setReply(e.target.value)}
-                  placeholder='Write your comment...'
-                  rows={3}
-                  style={{ width: '100%', marginBottom: '0.5rem' }}
-                />
-                <button onClick={handleSubmitComment} disabled={posting}>
-                  {posting ? 'Posting...' : 'Submit'}
-                </button>
-              </div>
-            </>
-          ) : (
-            ''
-          )}
+      <section className='posts'>
+        <div key={displayPost.id}>
+          <h3>{displayPost.title}</h3>
+          <p>Author: {displayPost.author.username}</p>
+          <p>{displayPost.content}</p>
+          <div>
+            <h3>Comments</h3>
+            <CommentList
+              comments={comments}
+              level={0}
+              postId={displayPost.id}
+              onCommentAdded={handleCommentAdded}
+            />
+            {comments.length === 0 ? (
+              <>
+                <div style={{ marginTop: '2rem' }}>
+                  <h3>Add a Comment</h3>
+                  <textarea
+                    value={reply}
+                    onChange={(e) => setReply(e.target.value)}
+                    placeholder='Write your comment...'
+                    rows={3}
+                    style={{ width: '100%', marginBottom: '0.5rem' }}
+                  />
+                  <button onClick={handleSubmitComment} disabled={posting}>
+                    {posting ? 'Posting...' : 'Submit'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              ''
+            )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

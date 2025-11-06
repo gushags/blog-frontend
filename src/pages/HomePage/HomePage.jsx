@@ -1,12 +1,16 @@
 // HomePage.jsx
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
+import AuthLayout from '../../AuthPage/AuthLayout/AuthLayout';
+import { AuthContext } from '../../context/AuthContext';
+import styles from './HomePage.module.css';
 
 function HomePage() {
   const [posts, setPosts] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { authToken, user, isLogin, setIsLogin } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -34,16 +38,27 @@ function HomePage() {
   return (
     <div>
       <h1>The Big Blog</h1>
-      <ul>
-        {posts.map((post) => (
-          <li key={post.id}>
-            <Link to={`/posts/${post.id}`}>
-              <h3>{post.title}</h3>
-              <p>Author: {post.author.username}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.container}>
+        <section className='posts'>
+          <ul>
+            {posts.map((post) => (
+              <li key={post.id}>
+                <Link to={`/posts/${post.id}`}>
+                  <h3>{post.title}</h3>
+                  <p>Author: {post.author.username}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className='authLayout'>
+          {authToken && user ? (
+            ''
+          ) : (
+            <AuthLayout isLogin={isLogin} setIsLogin={setIsLogin} />
+          )}
+        </section>
+      </div>
     </div>
   );
 }
