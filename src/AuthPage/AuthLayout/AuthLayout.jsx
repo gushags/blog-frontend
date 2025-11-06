@@ -4,10 +4,10 @@ import AuthLogin from '../AuthLogin/AuthLogin';
 import AuthRegister from '../AuthRegister/AuthRegister';
 import styles from './AuthLayout.module.css';
 
-function AuthLayout({ authToken, user, isLogin, setIsLogin }) {
+function AuthLayout({ isLogin, setIsLogin }) {
   return (
     <>
-      {(!authToken && !user) || isLogin ? (
+      {isLogin ? (
         <>
           <AuthLogin />
           <p className={styles.authLink} onClick={() => setIsLogin(!isLogin)}>

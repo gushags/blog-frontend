@@ -1,4 +1,4 @@
-// Navigation.jsx
+// Sidebar.jsx
 
 import { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
@@ -26,12 +26,7 @@ function Navigation() {
           <p onClick={handleLogout}>Click here to logout.</p>
         </>
       ) : (
-        <AuthLayout
-          authToken={authToken}
-          user={user}
-          isLogin={isLogin}
-          setIsLogin={setIsLogin}
-        />
+        <AuthLayout user={user} isLogin={isLogin} setIsLogin={setIsLogin} />
       )}
     </nav>
   );

@@ -19,7 +19,6 @@ export default function AppRouter() {
             <Route path=':id' element={<PostDetailPage />} />
           </Route>
           <Route path='users/:id' element={<UserProfile />} />
-          <Route path='auth/login' element={<AuthLogin />} />
         </Route>
       </Routes>
     </Router>
