@@ -9,6 +9,7 @@ function AuthProvider({ children }) {
     // Initialize from localStorage if it exists
     return localStorage.getItem('token') || null;
   });
+
   const [user, setUser] = useState(() => {
     const storedUser = localStorage.getItem('user');
     return storedUser ? JSON.parse(storedUser) : null;
@@ -30,13 +31,17 @@ function AuthProvider({ children }) {
     setUser(u);
   }, []);
 
+  const [isLogin, setIsLogin] = useState(true);
+
   useEffect(() => {
     const savedToken = localStorage.getItem('token');
     if (savedToken && !authToken) setAuthToken(savedToken);
   }, [authToken]);
 
   return (
-    <AuthContext.Provider value={{ authToken, user, saveUser, login, logout }}>
+    <AuthContext.Provider
+      value={{ authToken, user, saveUser, login, logout, isLogin, setIsLogin }}
+    >
       {children}
     </AuthContext.Provider>
   );

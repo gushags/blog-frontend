@@ -3,13 +3,11 @@
 import AuthLogin from '../AuthLogin/AuthLogin';
 import AuthRegister from '../AuthRegister/AuthRegister';
 import styles from './AuthLayout.module.css';
-import { useState } from 'react';
 
-function AuthLayout({ authToken, user }) {
-  const [isLogin, setIsLogin] = useState(true);
+function AuthLayout({ authToken, user, isLogin, setIsLogin }) {
   return (
     <>
-      {!authToken && !user && isLogin ? (
+      {(!authToken && !user) || isLogin ? (
         <>
           <AuthLogin />
           <p className={styles.authLink} onClick={() => setIsLogin(!isLogin)}>
@@ -18,7 +16,7 @@ function AuthLayout({ authToken, user }) {
         </>
       ) : (
         <>
-          <AuthRegister />
+          <AuthRegister setIsLogin={setIsLogin} />
           <p className={styles.authLink} onClick={() => setIsLogin(!isLogin)}>
             Login
           </p>
