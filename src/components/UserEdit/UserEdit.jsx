@@ -9,9 +9,9 @@ function UserEdit({ id, authToken, fetchUser, onCancel, onSuccess }) {
   const [bio, setBio] = useState(fetchUser.bio);
   const [websiteUrl, setWebsiteUrl] = useState(fetchUser.websiteUrl);
   const [avatarUrl, setAvatarUrl] = useState(fetchUser.avatarUrl);
-  const [currPassword, setCurrPassword] = useState();
-  const [newPassword, setNewPassword] = useState();
-  const [confirmPassword, setConfirmPassword] = useState();
+  const [currPassword, setCurrPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 

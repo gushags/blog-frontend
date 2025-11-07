@@ -2,15 +2,17 @@
 
 import { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from './Navigation.module.css';
 
 function Navigation() {
   const { authToken, user, logout, setIsLogin } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     setIsLogin(true);
     logout();
+    navigate('/');
   };
 
   return (
