@@ -3,10 +3,10 @@
 import { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
+import styles from './Navigation.module.css';
 
 function Navigation() {
   const { authToken, user, logout, setIsLogin } = useContext(AuthContext);
-  console.log(user);
 
   const handleLogout = () => {
     setIsLogin(true);
@@ -19,10 +19,13 @@ function Navigation() {
         <div>Logo</div>
       </Link>
       {authToken && user ? (
-        <>
+        <div className={styles.loggedIn}>
           <p>Welcome, {user.firstname}</p>
+          <Link to={`/users/${user.id}`}>
+            <img src={user.avatarUrl} alt='user avatar' />
+          </Link>
           <p onClick={handleLogout}>Click here to logout.</p>
-        </>
+        </div>
       ) : (
         ''
       )}

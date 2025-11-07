@@ -1,0 +1,19 @@
+/* Navigation.module.css */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+img {
+  width: 45px;
+  border-radius: 50%;
+  border: 1px solid red;
+}
+
+.loggedIn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
