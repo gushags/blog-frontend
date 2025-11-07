@@ -1,14 +1,17 @@
-// UserProfile.jsx
+// UserProfileLayout.jsx
 import { useEffect, useState, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
+import UserDisplay from '../../components/UserDisplay/UserDisplay';
+import UserEdit from '../../components/UserEdit/UserEdit';
 
-function UserProfile() {
+function UserProfileLayout() {
   const [fetchUser, setFetchUser] = useState(null);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [isEdit, setIsEdit] = useState(false);
   const { id } = useParams();
   const { authToken, user } = useContext(AuthContext);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchOneUser = async () => {
@@ -36,17 +39,27 @@ function UserProfile() {
   if (error) return <div>Error: {error.message}</div>;
 
   return (
-    <div>
-      <h4>
-        Name: {fetchUser.firstname} {fetchUser.lastname}
-      </h4>
-      <p>Username: {fetchUser.username}</p>
-      {fetchUser.username === user.username && <p>Email: {fetchUser.email}</p>}
-      <p>Bio: {fetchUser.bio}</p>
-      <p>Website: {fetchUser.websiteUrl}</p>
-      {fetchUser.username === user.username && <button>Edit</button>}
-    </div>
+    <>
+      {!isEdit ? (
+        <UserDisplay
+          fetchUser={fetchUser}
+          currentUser={user}
+          onEdit={() => setIsEdit(true)}
+        />
+      ) : (
+        <UserEdit
+          id={id}
+          fetchUser={fetchUser}
+          authToken={authToken}
+          onCancel={() => setIsEdit(false)}
+          onSuccess={(updatedUser) => {
+            setFetchUser(updatedUser);
+            setIsEdit(false);
+          }}
+        />
+      )}
+    </>
   );
 }
 
-export default UserProfile;
+export default UserProfileLayout;

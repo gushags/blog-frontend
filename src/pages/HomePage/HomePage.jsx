@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
-import AuthLayout from '../../AuthPage/AuthLayout/AuthLayout';
+import AuthLayout from '../AuthPage/AuthLayout/AuthLayout';
 import { AuthContext } from '../../context/AuthContext';
 import styles from './HomePage.module.css';
 

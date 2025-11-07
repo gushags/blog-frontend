@@ -3,10 +3,10 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import RootLayout from '../components/RootLayout/RootLayout';
 import HomePage from '../pages/HomePage/HomePage';
-import PostDetailLayout from '../pages/PostDetailLayout/PostDetailLayout';
+import PostDetailLayout from '../components/PostDetailLayout/PostDetailLayout';
 import PostDetailPage from '../pages/PostDetailPage/PostDetailPage';
-import UserProfile from '../pages/UsersProfile/UserProfile';
-import AuthLogin from '../AuthPage/AuthLogin/AuthLogin';
+import UserProfile from '../pages/UsersProfilePage/UserProfileLayout';
+import AuthLogin from '../pages/AuthPage/AuthLogin/AuthLogin';
 
 export default function AppRouter() {
   return (

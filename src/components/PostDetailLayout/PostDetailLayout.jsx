@@ -1,8 +1,8 @@
 // PostDetailLayout.jsx
 
 import { Outlet } from 'react-router-dom';
-import PostsList from '../PostsList/PostsList';
-import AuthLayout from '../../AuthPage/AuthLayout/AuthLayout';
+import PostsList from '../../pages/PostsList/PostsList';
+import AuthLayout from '../../pages/AuthPage/AuthLayout/AuthLayout';
 import { useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import styles from './PostDetailLayout.module.css';
