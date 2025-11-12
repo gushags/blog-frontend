@@ -1,13 +1,15 @@
 // Comment.jsx
 import { useState } from 'react';
 import CommentList from '../commentList/CommentList';
+import EditComment from '../editComment/EditComment';
+import style from './Comment.module.css';
 
-function Comment({ comment, level, postId, authToken, onCommentAdded }) {
+function Comment({ comment, level, postId, authToken, user, onCommentAdded }) {
   const [reply, setReply] = useState('');
   const [showInput, setShowInput] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-
   const handleSubmitReply = async () => {
     setLoading(true);
     setError(null);
@@ -47,11 +49,36 @@ function Comment({ comment, level, postId, authToken, onCommentAdded }) {
 
   return (
     <div style={{ marginLeft: `${level * 20}px` }}>
-      <p>
-        <strong>{comment.owner.username}</strong>: {comment.content}
-      </p>
+      {!showEdit && (
+        <p>
+          <strong>{comment.owner.username}</strong>: {comment.content}
+        </p>
+      )}
 
-      <button onClick={() => setShowInput(!showInput)}>Reply</button>
+      {authToken && user.id == comment.ownerId && showEdit && (
+        <EditComment
+          authToken={authToken}
+          comment={comment}
+          onCommentAdded={onCommentAdded}
+          setShowEdit={setShowEdit}
+          showEdit={showEdit}
+        />
+      )}
+      <div className={style.reply}>
+        {authToken && (
+          <p
+            className={style.linkText}
+            onClick={() => setShowInput(!showInput)}
+          >
+            {!showInput && !showEdit && 'Reply'}
+          </p>
+        )}
+        {authToken && user.id == comment.ownerId && (
+          <p className={style.linkText} onClick={() => setShowEdit(!showEdit)}>
+            {!showEdit ? 'Edit' : ''}
+          </p>
+        )}
+      </div>
 
       {showInput && (
         <div>
@@ -65,12 +92,18 @@ function Comment({ comment, level, postId, authToken, onCommentAdded }) {
             rows={3}
             style={{ width: '100%', marginBottom: '0.5rem' }}
           />
+
           <button onClick={handleSubmitReply}>Submit Reply</button>
         </div>
       )}
 
       {comment.replies?.length > 0 && (
-        <CommentList comments={comment.replies} level={level + 1} />
+        <CommentList
+          comments={comment.replies}
+          level={level + 1}
+          postId={postId}
+          onCommentAdded={onCommentAdded}
+        />
       )}
     </div>
   );

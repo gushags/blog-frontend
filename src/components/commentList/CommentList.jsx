@@ -5,7 +5,7 @@ import { AuthContext } from '../../context/AuthContext';
 import Comment from '../comment/Comment';
 
 function CommentList({ comments, level = 0, postId, onCommentAdded }) {
-  const { authToken } = useContext(AuthContext);
+  const { authToken, user } = useContext(AuthContext);
 
   return (
     <div>
@@ -15,6 +15,7 @@ function CommentList({ comments, level = 0, postId, onCommentAdded }) {
           comment={comment}
           level={level}
           authToken={authToken}
+          user={user}
           postId={postId}
           onCommentAdded={onCommentAdded}
         />

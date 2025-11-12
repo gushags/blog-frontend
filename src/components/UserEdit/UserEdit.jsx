@@ -46,8 +46,8 @@ function UserEdit({ id, authToken, fetchUser, onCancel, onSuccess }) {
       const result = await response.json();
 
       if (!response.ok) {
-        console.error('API error:', result); // 👈 full response object
-        console.error('Validation errors:', result.errors); // 👈 your errors array
+        console.error('API error:', result);
+        console.error('Validation errors:', result.errors);
         throw new Error(
           result.errors?.map((e) => e.msg).join(', ') || 'Unknown error'
         );
