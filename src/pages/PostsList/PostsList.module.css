@@ -1,0 +1,10 @@
+/* PostsList.module.css */
+
+.postsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.centerText {
+  text-align: center;
+}

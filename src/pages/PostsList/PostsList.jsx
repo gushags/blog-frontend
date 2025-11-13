@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 const API_URL = import.meta.env.VITE_API_URL;
+import style from './PostsList.module.css';
 
 export default function PostsList() {
   const [posts, setPosts] = useState([]);
@@ -34,8 +35,8 @@ export default function PostsList() {
   if (error) return <div>Error: {error.message}</div>;
 
   return (
-    <nav>
-      <h3>All Posts</h3>
+    <nav className={style.postsList}>
+      <h3 className={style.centerText}>All Posts</h3>
       <ul>
         {posts.map((post) => (
           <li key={post.id}>

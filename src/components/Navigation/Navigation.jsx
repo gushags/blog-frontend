@@ -26,7 +26,9 @@ function Navigation() {
           <Link to={`/users/${user.id}`}>
             <img src={user.avatarUrl} alt='user avatar' />
           </Link>
-          <p onClick={handleLogout}>Click here to logout.</p>
+          <p className={styles.logout} onClick={handleLogout}>
+            Logout
+          </p>
         </div>
       ) : (
         ''

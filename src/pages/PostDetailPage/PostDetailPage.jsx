@@ -1,8 +1,10 @@
 // PostDetailPage.jsx
 import { useEffect, useState, useCallback, useContext } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import CommentList from '../../components/commentList/CommentList';
 import { AuthContext } from '../../context/AuthContext';
+import style from './PostDetailPage.module.css';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function PostDetailPage() {
   const [displayPost, setDisplayPost] = useState(null);
@@ -13,7 +15,6 @@ function PostDetailPage() {
   const [posting, setPosting] = useState(false);
   const { id } = useParams();
   const { authToken } = useContext(AuthContext);
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const fetchOnePost = useCallback(async () => {
     try {
@@ -52,17 +53,14 @@ function PostDetailPage() {
         published: true,
       };
 
-      const response = await fetch(
-        `http://localhost:3000/posts/${id}/comments`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${authToken}`,
-          },
-          body: JSON.stringify(firstCommentData),
-        }
-      );
+      const response = await fetch(API_URL + `/posts/${id}/comments`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify(firstCommentData),
+      });
 
       if (!response.ok) throw new Error(`HTTP error! ${response.status}`);
 
@@ -83,9 +81,17 @@ function PostDetailPage() {
     <div>
       <section className='posts'>
         <div key={displayPost.id}>
-          <h3>{displayPost.title}</h3>
-          <p>Author: {displayPost.author.username}</p>
-          <p>{displayPost.content}</p>
+          <h1>{displayPost.title}</h1>
+          <h3>
+            Author:{' '}
+            <Link to={`/users/${displayPost.authorId}`}>
+              {displayPost.author.username}
+            </Link>
+          </h3>
+          {displayPost.content &&
+            displayPost.content
+              .split('\n')
+              .map((graf) => <p className={style.blogGraf}>{graf}</p>)}
           <div>
             <h3>Comments</h3>
             <CommentList

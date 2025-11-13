@@ -17,3 +17,12 @@ img {
   flex-direction: column;
   align-items: center;
 }
+
+.logout {
+  cursor: pointer;
+  color: blue;
+}
+
+.logout:hover {
+  color: lightblue;
+}
