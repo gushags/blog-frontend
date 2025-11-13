@@ -3,6 +3,7 @@ import { useState } from 'react';
 import CommentList from '../commentList/CommentList';
 import EditComment from '../editComment/EditComment';
 import style from './Comment.module.css';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Comment({ comment, level, postId, authToken, user, onCommentAdded }) {
   const [reply, setReply] = useState('');
@@ -22,17 +23,14 @@ function Comment({ comment, level, postId, authToken, user, onCommentAdded }) {
         published: true,
       };
 
-      const response = await fetch(
-        `http://localhost:3000/posts/${postId}/comments`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${authToken}`,
-          },
-          body: JSON.stringify(commentData),
-        }
-      );
+      const response = await fetch(API_URL + `/posts/${postId}/comments`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify(commentData),
+      });
 
       if (!response.ok) throw new Error(`HTTP error! ${response.status}`);
 

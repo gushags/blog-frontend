@@ -1,9 +1,7 @@
 // EditComment.jsx
 import { useState } from 'react';
 import style from './EditComment.module.css';
-
-// This has been begun but not finished. Need to get postId into this reply
-// and then figure out how to update the comment with PUT
+const API_URL = import.meta.env.VITE_API_URL;
 
 function EditComment({
   authToken,
@@ -26,7 +24,7 @@ function EditComment({
       };
 
       const response = await fetch(
-        `http://localhost:3000/posts/${comment.postId}/comments/${comment.id}`,
+        API_URL + `/posts/${comment.postId}/comments/${comment.id}`,
         {
           method: 'PUT',
           headers: {

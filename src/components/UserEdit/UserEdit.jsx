@@ -1,6 +1,7 @@
 // UserEdit.jsx
 
 import { useState } from 'react';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function UserEdit({ id, authToken, fetchUser, onCancel, onSuccess }) {
   const [firstname, setFirstname] = useState(fetchUser.firstname);
@@ -35,7 +36,7 @@ function UserEdit({ id, authToken, fetchUser, onCancel, onSuccess }) {
         pwd: currPassword,
         newPwd: newPassword,
       };
-      const response = await fetch(`http://localhost:3000/users/${id}`, {
+      const response = await fetch(API_URL + `/users/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

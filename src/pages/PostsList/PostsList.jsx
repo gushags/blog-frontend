@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function PostsList() {
   const [posts, setPosts] = useState([]);
@@ -12,7 +13,7 @@ export default function PostsList() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await fetch('http://localhost:3000/posts');
+        const response = await fetch(API_URL + `/posts`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }

@@ -2,6 +2,7 @@
 
 import { useState, useContext } from 'react';
 import { AuthContext } from '../../../context/AuthContext';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function AuthLogin() {
   const { login, saveUser } = useContext(AuthContext);
@@ -17,7 +18,7 @@ function AuthLogin() {
 
     try {
       const postData = { username, password };
-      const response = await fetch('http://localhost:3000/auth/login', {
+      const response = await fetch(API_URL + `/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(postData),

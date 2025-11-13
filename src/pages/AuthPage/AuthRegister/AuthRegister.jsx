@@ -1,6 +1,7 @@
 // AuthRegister.jsx
 
 import { useState } from 'react';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function AuthRegister({ setIsLogin }) {
   const [username, setUsername] = useState('');
@@ -38,7 +39,7 @@ function AuthRegister({ setIsLogin }) {
       };
 
       console.log('Try to register');
-      const response = await fetch(`http://localhost:3000/auth/register`, {
+      const response = await fetch(API_URL + `/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

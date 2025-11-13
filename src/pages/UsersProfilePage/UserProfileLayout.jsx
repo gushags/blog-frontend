@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import UserDisplay from '../../components/UserDisplay/UserDisplay';
 import UserEdit from '../../components/UserEdit/UserEdit';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function UserProfileLayout() {
   const [fetchUser, setFetchUser] = useState(null);
@@ -16,7 +17,7 @@ function UserProfileLayout() {
   useEffect(() => {
     const fetchOneUser = async () => {
       try {
-        const response = await fetch(`http://localhost:3000/users/${id}`, {
+        const response = await fetch(API_URL + `/users/${id}`, {
           headers: { Authorization: `Bearer ${authToken}` },
         });
         if (!response.ok) {

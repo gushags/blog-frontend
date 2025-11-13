@@ -13,10 +13,11 @@ function PostDetailPage() {
   const [posting, setPosting] = useState(false);
   const { id } = useParams();
   const { authToken } = useContext(AuthContext);
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const fetchOnePost = useCallback(async () => {
     try {
-      const response = await fetch(`http://localhost:3000/posts/${id}`);
+      const response = await fetch(API_URL + `/posts/${id}`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

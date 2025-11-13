@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import AuthLayout from '../AuthPage/AuthLayout/AuthLayout';
 import { AuthContext } from '../../context/AuthContext';
 import styles from './HomePage.module.css';
+const API_URL = import.meta.env.VITE_API_URL;
 
 function HomePage() {
   const [posts, setPosts] = useState(null);
@@ -15,7 +16,7 @@ function HomePage() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await fetch('http://localhost:3000/posts');
+        const response = await fetch(API_URL + `/posts`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
