@@ -33,8 +33,8 @@ function UserEdit({ id, authToken, fetchUser, onCancel, onSuccess }) {
         ...(fetchUser.bio !== bio && { bio }),
         ...(fetchUser.websiteUrl !== websiteUrl && { websiteUrl }),
         ...(fetchUser.avatarUrl !== avatarUrl && { avatarUrl }),
-        pwd: currPassword,
-        newPwd: newPassword,
+        ...(currPassword && { pwd: currPassword }),
+        ...(newPassword && { newPwd: newPassword }),
       };
       const response = await fetch(API_URL + `/users/${id}`, {
         method: 'PUT',

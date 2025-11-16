@@ -1,4 +1,4 @@
-// AuthContext.jsx
+// AuthProvider.jsx
 
 import { useState, useEffect, useCallback } from 'react';
 
