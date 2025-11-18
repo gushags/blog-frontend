@@ -38,16 +38,19 @@ export default function PostsList() {
     <nav className={style.postsList}>
       <h3 className={style.centerText}>All Posts</h3>
       <ul>
-        {posts.map((post) => (
-          <li key={post.id}>
-            <Link
-              to={`/posts/${post.id}`}
-              className={id == post.id ? 'active' : ''}
-            >
-              {post.title}
-            </Link>
-          </li>
-        ))}
+        {posts.map(
+          (post) =>
+            post.published && (
+              <li key={post.id}>
+                <Link
+                  to={`/posts/${post.id}`}
+                  className={id == post.id ? 'active' : ''}
+                >
+                  {post.title}
+                </Link>
+              </li>
+            )
+        )}
       </ul>
     </nav>
   );

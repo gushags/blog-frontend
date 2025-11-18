@@ -88,10 +88,12 @@ function PostDetailPage() {
               {displayPost.author.username}
             </Link>
           </h3>
-          {displayPost.content &&
-            displayPost.content
-              .split('\n')
-              .map((graf) => <p className={style.blogGraf}>{graf}</p>)}
+          {displayPost.content && (
+            <div
+              className={style.blogGraf}
+              dangerouslySetInnerHTML={{ __html: displayPost.content }}
+            />
+          )}
           <div>
             <h3>Comments</h3>
             <CommentList

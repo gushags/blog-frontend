@@ -42,14 +42,17 @@ function HomePage() {
       <div className={styles.container}>
         <section className='posts'>
           <ul>
-            {posts.map((post) => (
-              <li key={post.id}>
-                <Link to={`/posts/${post.id}`}>
-                  <h3>{post.title}</h3>
-                  <p>Author: {post.author.username}</p>
-                </Link>
-              </li>
-            ))}
+            {posts.map(
+              (post) =>
+                post.published && (
+                  <li key={post.id}>
+                    <Link to={`/posts/${post.id}`}>
+                      <h3>{post.title}</h3>
+                      <p>Author: {post.author.username}</p>
+                    </Link>
+                  </li>
+                )
+            )}
           </ul>
         </section>
         <section className='authLayout'>
